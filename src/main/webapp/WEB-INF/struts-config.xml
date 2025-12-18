@@ -1,0 +1,22 @@
+<!DOCTYPE struts-config PUBLIC
+  "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+  "http://struts.apache.org/dtds/struts-config_1_3.dtd">
+
+<struts-config>
+  <form-beans>
+    <form-bean name="Emp" type="bean.Employee" />
+  </form-beans>
+  <action-mappings>
+    <action path="/empcrudform" name="Emp" input="/index.jsp" type="controller.EmpCrudController" parameter="submit">
+      <forward name="success" path="/success.jsp" />
+      <forward name="fail" path="/fail.jsp" />
+      <forward name="find" path="/find.jsp" />
+      <forward name="findall" path="/findAll.jsp" />
+    </action>
+    <action path="/changelang" type="controller.ChangeLangController">
+      <forward name="index" path="/index.jsp" />
+    </action>
+  </action-mappings>
+
+  <message-resources parameter="EMPCRUD" />
+</struts-config>
